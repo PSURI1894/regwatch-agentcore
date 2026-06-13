@@ -1,0 +1,32 @@
+# --- Core agent stack ---
+langgraph>=0.2.40
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+
+# --- LLM providers (install the one you use; all but Bedrock are FREE) ---
+langchain-google-genai>=2.0.0   # default: Gemini (free key, also gives free embeddings)
+langchain-groq>=0.2.0           # optional: Groq (free, Llama models)
+# langchain-ollama>=0.2.0       # optional: fully local, no key
+# langchain-aws>=0.2.0          # optional: AWS Bedrock (NOT free)
+# langchain-huggingface>=0.1.0  # optional: free LOCAL embeddings (pulls torch)
+
+# --- Vector store for RAG ---
+faiss-cpu>=1.8.0                # if no wheel for your Python, use a 3.11/3.12 venv
+
+# --- AWS Bedrock AgentCore runtime SDK (only needed to deploy on AgentCore) ---
+# bedrock-agentcore>=0.1.0
+# deploy CLI:  pip install bedrock-agentcore-starter-toolkit
+
+# --- Config / utils ---
+pydantic-settings>=2.4.0
+python-dotenv>=1.0.0
+
+# --- Optional: real web search for the researcher tool (falls back to a mock) ---
+tavily-python>=0.5.0
+
+# --- Evaluation (optional cloud; eval also runs locally without a key) ---
+langsmith>=0.1.140
+
+# --- Dev / test ---
+pytest>=8.0.0

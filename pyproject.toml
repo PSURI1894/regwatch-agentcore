@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "regwatch-agentcore"
+version = "0.1.0"
+description = "Regulatory Change Impact Agent — LangGraph multi-agent on AWS Bedrock AgentCore"
+requires-python = ">=3.10"
+# Runtime deps are pinned in requirements.txt (AgentCore's container build reads that file).
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

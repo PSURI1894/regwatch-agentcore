@@ -1,0 +1,4 @@
+{"regulation": "Personal data of EU residents may be retained for no longer than 12 months after the account is closed, after which it must be deleted.", "expected_policies": ["data-retention-policy"]}
+{"regulation": "Data subjects gain the right to request deletion of their personal data, and controllers must complete the deletion within 30 days of the request.", "expected_policies": ["data-subject-rights-policy"]}
+{"regulation": "Organizations must disclose all third-party sub-processors handling personal data and obtain prior written approval before engaging them.", "expected_policies": ["vendor-management-policy"]}
+{"regulation": "A breach affecting personal data must be reported to the supervisory authority within 72 hours of discovery.", "expected_policies": []}

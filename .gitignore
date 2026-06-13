@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Secrets / local config
+.env
+
+# Generated artifacts
+data/index/
+data/tickets/
+*.faiss
+
+# AgentCore build output
+.bedrock_agentcore/
+Dockerfile
+.dockerignore
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
