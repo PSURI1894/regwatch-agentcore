@@ -21,6 +21,7 @@ for deployment on **AWS Bedrock** when you want it.
 | Accuracy evaluation | [`eval/`](eval/) — labeled dataset + recall & finding-accuracy metrics |
 | Connected to enterprise systems | [`tools/ticketing.py`](src/regwatch/tools/ticketing.py) (mock ServiceNow/Jira), [`tools/web_search.py`](src/regwatch/tools/web_search.py) |
 | Pluggable cloud models (Gemini/Groq/Bedrock) | [`llm.py`](src/regwatch/llm.py), [`embeddings.py`](src/regwatch/embeddings.py) |
+| FastAPI service + free Render deploy | [`api/main.py`](api/main.py), [`render.yaml`](render.yaml) |
 | AWS AgentCore-ready deploy | [`agentcore/app.py`](agentcore/app.py) |
 | Clean, testable Python | [`tests/`](tests/) — full graph runs offline |
 
@@ -99,6 +100,27 @@ Default provider is **Google Gemini** — a free API key, no credit card:
 | AWS Bedrock | `bedrock` | paid — needs AWS account (`pip install langchain-aws`) |
 
 > No Anthropic API key is used anywhere. Bedrock (if you ever choose it) bills through AWS.
+
+## Deploy to Render (free)
+
+A FastAPI service ([`api/main.py`](api/main.py)) exposes the agent as a web app:
+`GET /` (demo page), `POST /analyze` (JSON), `GET /health`. The [`render.yaml`](render.yaml)
+blueprint deploys it to Render's free tier.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/PSURI1894/regwatch-agentcore)
+
+1. Get a free Gemini key: <https://aistudio.google.com/apikey>
+2. On <https://dashboard.render.com> → **New → Blueprint** → connect this repo.
+3. Render reads `render.yaml` and prompts for **`GOOGLE_API_KEY`** — paste your key.
+4. Deploy. Your app is live at `https://regwatch.onrender.com` (or similar).
+
+> No key yet? Set `DRY_RUN=true` in `render.yaml` for a zero-key deploy that serves the
+> offline fake. Free instances sleep after ~15 min idle, so the first request is slow.
+
+Run the same server locally:
+```bash
+uvicorn api.main:app --reload   # http://127.0.0.1:8000
+```
 
 ## Deploy to AWS Bedrock AgentCore (optional, paid)
 

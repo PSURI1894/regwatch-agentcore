@@ -18,6 +18,10 @@ faiss-cpu>=1.8.0                # if no wheel for your Python, use a 3.11/3.12 v
 # bedrock-agentcore>=0.1.0
 # deploy CLI:  pip install bedrock-agentcore-starter-toolkit
 
+# --- Web service (FastAPI front door; used for Render / any host) ---
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
 # --- Config / utils ---
 pydantic-settings>=2.4.0
 python-dotenv>=1.0.0

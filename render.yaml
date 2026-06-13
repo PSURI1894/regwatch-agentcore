@@ -1,0 +1,24 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: Render Dashboard -> New -> Blueprint -> connect this repo.
+services:
+  - type: web
+    name: regwatch
+    runtime: python
+    plan: free                      # Render free tier (sleeps after inactivity)
+    buildCommand: "pip install -r requirements.txt && pip install -e ."
+    startCommand: "uvicorn api.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      # Pin Python 3.12 so faiss-cpu has a wheel (3.14 may not yet).
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      # Set DRY_RUN=true here if you want a zero-key deploy (offline fake output).
+      - key: DRY_RUN
+        value: "false"
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: EMBED_PROVIDER
+        value: gemini
+      # FREE key from https://aistudio.google.com/apikey — Render will prompt for it.
+      - key: GOOGLE_API_KEY
+        sync: false
